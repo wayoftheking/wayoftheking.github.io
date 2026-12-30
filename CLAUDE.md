@@ -11,7 +11,7 @@ Source for [wayoftheking.com](https://wayoftheking.com), hosted on GitHub Pages.
 - `astro.config.mjs`: all configuration, including languages and the sidebar.
 - `src/content/docs/en/`, `src/content/docs/de/`: the content, with identical filenames in both. Published at `/en/` and `/de/`; `/` redirects to `/en/`.
 - `src/styles/custom.css`: the corporate identity. `src/assets/`: images processed by the build. `public/`: files copied as they are.
-- `src/components/`: the only two component overrides. `SiteTitle.astro` adds the "Bible Notes" button to the header. `Footer.astro` extends Starlight's footer with the Impressum link, which must be on every page, and a language link, because the home page has no menu on phones.
+- `src/components/`: the only two component overrides. `SiteTitle.astro` adds the "Docs" button to the header (same label in German), which opens the Bible Notes. `Footer.astro` extends Starlight's footer with the Impressum link, which must be on every page, and a language link, because the home page has no menu on phones.
 - `public/CNAME`: the custom domain, `wayoftheking.com`.
 - `public/sw.js`: removes the service worker that the pre-Starlight site left in visitors' browsers. Must stay.
 - `.github/workflows/deploy.yml`: on each push to `main`, checks that every page has its partner, then builds and deploys. GitHub Pages must have its source set to "GitHub Actions".

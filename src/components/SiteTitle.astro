@@ -1,15 +1,14 @@
 ---
-// Starlight's own site title, plus a button to the Bible Notes. Starlight's
+// Starlight's own site title, plus a "Docs" button to the Bible Notes. Starlight's
 // header settings only offer icons, and hide those on phones.
 import Default from '@astrojs/starlight/components/SiteTitle.astro';
 
 const locale = Astro.locals.starlightRoute.locale ?? 'en';
-const label = locale === 'de' ? 'Bibelnotizen' : 'Bible Notes';
 const href = `/${locale}/bible-notes/`;
 ---
 
 <Default />
-<a class="notes-button" {href} aria-current={Astro.url.pathname.startsWith(href) ? 'true' : undefined}>{label}</a>
+<a class="notes-button" {href} aria-current={Astro.url.pathname.startsWith(href) ? 'true' : undefined}>Docs</a>
 
 <style>
 	.notes-button {
