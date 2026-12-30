@@ -1,7 +1,6 @@
 ---
 title: Vision
 description: "Why disciple making is urgent, how Jesus and Paul cast vision, and how to invite others to join in."
-next: false
 ---
 
 > Where there is no revelation, the people cast off restraint; but one who keeps the law is blessed.

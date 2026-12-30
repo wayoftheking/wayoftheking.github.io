@@ -133,7 +133,17 @@ export default defineConfig({
 						},
 					],
 				},
-				{ label: 'DM', items: ['dm/vision'] },
+				{
+					label: 'DM',
+					items: [
+						'dm/vision',
+						{
+							label: 'Resources',
+							translations: { de: 'Materialien' },
+							items: ['dm/resources/vision-slides'],
+						},
+					],
+				},
 				{ label: 'Impressum', slug: 'impressum' },
 			],
 		}),

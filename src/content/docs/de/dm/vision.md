@@ -1,7 +1,6 @@
 ---
 title: Vision
 description: "Warum es dringend ist, Menschen zu Jüngern zu machen, wie Jesus und Paulus Vision weitergaben und wie du andere dazu einlädst."
-next: false
 ---
 
 > Wenn kein Gesicht da ist, wird ein Volk zügellos; aber glückselig ist es, wenn es das Gesetz beobachtet.
