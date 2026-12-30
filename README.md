@@ -1,4 +1,4 @@
-# docs.wayoftheking.com
+# wayoftheking.com
 
 Bible-based content to help people follow Jesus, in English and German. Built with [Starlight](https://starlight.astro.build/).
 

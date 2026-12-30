@@ -1,6 +1,6 @@
 # Way of the King
 
-Source for [docs.wayoftheking.com](https://docs.wayoftheking.com), hosted on GitHub Pages.
+Source for [wayoftheking.com](https://wayoftheking.com), hosted on GitHub Pages.
 
 **Goal:** a beautiful site of Bible-based content that helps people on their path in following Jesus.
 
@@ -12,7 +12,8 @@ Source for [docs.wayoftheking.com](https://docs.wayoftheking.com), hosted on Git
 - `src/content/docs/en/`, `src/content/docs/de/`: the content, with identical filenames in both. Published at `/en/` and `/de/`; `/` redirects to `/en/`.
 - `src/styles/custom.css`: the corporate identity. `src/assets/`: images processed by the build. `public/`: files copied as they are.
 - `src/components/Footer.astro`: the only component override. It extends Starlight's footer with the Impressum link, which must be on every page, and a language link, because the home page has no menu on phones.
-- `public/CNAME`: the custom domain, `docs.wayoftheking.com`.
+- `public/CNAME`: the custom domain, `wayoftheking.com`.
+- `public/sw.js`: removes the service worker that the pre-Starlight site left in visitors' browsers. Must stay.
 - `.github/workflows/deploy.yml`: on each push to `main`, checks that every page has its partner, then builds and deploys. GitHub Pages must have its source set to "GitHub Actions".
 - `package-lock.json`: must be committed; the deploy action needs it.
 - `.replit`, `replit.nix`, `cors_http_test_server.py`: unused leftovers.
@@ -28,8 +29,6 @@ npm run build
 ```
 
 **Adding a page:** create it in both language folders with a `title` in its frontmatter (Starlight shows that as the heading, so don't add a `#` heading). Add it to `sidebar`, with its German label under `translations`. Links start with the language: `/en/...` or `/de/...`. Starlight would show the English page with a notice if a German one were missing; don't rely on that.
-
-**wayoftheking.com is a separate site:** a static landing page, published from the `main` branch of `wayoftheking/wayoftheking.github.io`. A GitHub Pages repository can only have one custom domain, so the two sites need separate repositories.
 
 **Impressum:** the site operates under German law. Keep it linked in the footer of every page, and don't change its wording unless asked. The terms exist only in English; the German page links to them.
 

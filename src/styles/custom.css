@@ -82,30 +82,30 @@ h1,
 	border-radius: 0.75rem;
 }
 
-/* Home page: the dawn scene fills the screen, with the footer on the dark hill */
+/* Home page: the dawn scene fills the first screen, with the about section below */
 [data-has-hero] main {
-	padding: 0;
+	overflow-x: clip;
 }
 
 [data-has-hero] .content-panel {
-	display: flex;
-	/* Tall enough that the text never overlaps the star in the picture */
-	min-height: max(100svh - var(--sl-nav-height), 44rem, 24rem + 30vw);
-	padding-bottom: 1.5rem;
-	background: var(--wotk-night) url('../assets/hero.svg') center bottom / cover no-repeat;
-	color: var(--wotk-linen);
-}
-
-[data-has-hero] .content-panel .sl-container {
-	display: flex;
-	flex-direction: column;
-	width: 100%;
+	padding-top: 0;
 }
 
 [data-has-hero] .hero {
 	display: block;
-	flex: 1;
-	padding-block: clamp(2.5rem, 9vh, 6rem) 0;
+	width: 100vw;
+	margin-inline: calc(50% - 50vw);
+	/* Tall enough that the text never overlaps the star in the picture */
+	min-height: max(100svh - var(--sl-nav-height) - 3rem, 42rem, 24rem + 30vw);
+	padding: clamp(2.5rem, 9vh, 6rem) 1.5rem 0;
+	background: var(--wotk-night) url('../assets/hero.svg') center bottom / cover no-repeat;
+	color: var(--wotk-linen);
+}
+
+[data-has-hero] .sl-markdown-content {
+	max-width: 42rem;
+	margin: clamp(3rem, 8vw, 5rem) auto 0;
+	font-size: 1.125rem;
 }
 
 [data-has-hero] .hero :is(.copy, .stack) {
@@ -139,9 +139,4 @@ h1,
 [data-has-hero] .hero .actions a:is(:hover, :focus-visible) {
 	border-color: var(--wotk-gold);
 	background-color: var(--wotk-gold);
-}
-
-/* Keep the links clear of the golden path */
-[data-has-hero] .site-links {
-	justify-content: space-between;
 }
