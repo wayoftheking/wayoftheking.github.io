@@ -5,7 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>wayoftheking.com</title>
     <link rel="manifest" href="/manifest.json">
-    <meta name="theme-color" content="#96B95D">
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+    <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+    <meta name="theme-color" content="#101B3D">
     <link rel="apple-touch-icon" href="/assets/images/icon-192.png">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black">
@@ -18,9 +20,18 @@
     </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
+        :root {
+            --sapphire: #1F3A8A;
+            --gold: #D4A53A;
+            --linen: #FBF8F1;
+            --night: #101B3D;
+            --stone: #E8D8B9;
+            --crimson: #8E1B2C;
+            --olive: #5C6B33;
+        }
         body {
-            background-color: #2a2d2e;
-            color: #2a2d2e;
+            background-color: var(--linen);
+            color: var(--night);
             display: flex;
             flex-direction: column;
             min-height: 100vh;
@@ -30,7 +41,8 @@
             flex: 1;
         }
         nav {
-            background-color: #96B95D;
+            background-color: var(--night);
+            border-bottom: 2px solid var(--gold);
         }
         .jumbotron {
             background: url('assets/images/home_jumbotron.svg') no-repeat center center;
@@ -41,19 +53,22 @@
             border: none;
         }
         .btn-primary {
-          /*background-color: #00ACC1;
-            border-color: #00ACC1;*/
-            background-color: #96B95D;
-            border-color: #96B95D;
-        }
-        .btn-primary:hover {
-            background-color: #5F8B7A;
-            border-color: #5F8B7A;
+            --bs-btn-color: var(--night);
+            --bs-btn-bg: var(--gold);
+            --bs-btn-border-color: var(--gold);
+            --bs-btn-hover-color: var(--night);
+            --bs-btn-hover-bg: #E3BC5E;
+            --bs-btn-hover-border-color: #E3BC5E;
+            --bs-btn-active-color: var(--night);
+            --bs-btn-active-bg: #E3BC5E;
+            --bs-btn-active-border-color: #E3BC5E;
+            --bs-btn-focus-shadow-rgb: 31, 58, 138;
         }
         footer {
             padding: 1rem 0;
             text-align: center;
-            background-color: #2a2d2e;
+            background-color: var(--night);
+            color: var(--linen);
             border: none;
         }
         footer a {
@@ -65,14 +80,14 @@
             color: #FFFFFF;
         }
         .impressum {
-            background-color: #EFDEBF;
+            background-color: var(--linen);
         }
     </style>
 </head>
 <body>
     <nav class="navbar navbar-expand-lg navbar-dark">
         <div class="container-fluid">
-            <a class="navbar-brand" href="#"><b>wayoftheking.com</b></a>
+            <a class="navbar-brand d-flex align-items-center gap-2" href="#"><img src="/assets/images/logo-on-dark.svg" alt="" width="36" height="36"><b>wayoftheking.com</b></a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
@@ -97,7 +112,7 @@
     </main>
 
     <footer>
-        <p class="font-color: #FFFFFF">wayoftheking.com</p>
+        <p class="mb-0">wayoftheking.com</p>
     </footer>
 
 

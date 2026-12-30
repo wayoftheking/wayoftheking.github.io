@@ -10,7 +10,7 @@ MkDocs is **not set up yet**. The live site is still hand-written static HTML wi
 
 - `index.html`: the shell (navbar, footer, all CSS). Its inline JS loads page fragments into `<main id="content">` using hash routes, so `#home` loads `home.html`.
 - `home.html`, `impressum.html`, `atheists.html`: fragments, not full documents. `atheists.html` (videos for atheists) is unfinished work: its nav link is commented out.
-- `manifest.json`, `sw.js`: PWA support. The manifest and `index.html` reference `assets/images/icon-192.png` and `icon-512.png`, which don't exist.
+- `manifest.json`, `sw.js`: PWA support, with app icons in `assets/images/`.
 - `.replit`, `replit.nix`: left over from earlier development on Replit.
 
 Preview the current site at http://localhost:8000 (fragments are fetched, so opening `index.html` from disk won't work):
@@ -31,7 +31,7 @@ Things that will break if missed:
 
 - **Deployment:** a push to `main` is assumed to publish the live site. Check the Pages source setting before restructuring, and keep the current site working until the new one is ready to replace it.
 - **Custom domain:** `CNAME` must survive. If deploying from a branch, it has to be in the built output, so put it in `docs/`.
-- **Service worker:** `sw.js` serves cached pages first and never clears old caches, so returning visitors would keep seeing the old site. Ship a replacement at `/sw.js` that deletes the caches and unregisters itself; just removing the file is not enough. Until then, bump `CACHE_NAME` whenever a cached file changes.
+- **Service worker:** `sw.js` is network first, with a cache for offline use, and deletes old caches when it activates. Bump `CACHE_NAME` when the cached file list changes. When MkDocs replaces the site, ship a `/sw.js` that deletes the caches and unregisters itself; just removing the file would leave the old one running for returning visitors.
 - **Impressum:** the site operates under German law. Keep the Impressum and terms reachable from every page, and don't change their wording unless asked.
 - **Old links:** `/#impressum` and similar hash URLs may be bookmarked.
 
@@ -56,17 +56,33 @@ On each page, use one `#` title, short sections, descriptive link text, and alt 
 
 ## Design
 
-Calm, uncluttered and easy to read, on phones first. Carry over the existing palette unless a redesign is agreed:
+Majestic but calm: uncluttered and easy to read, on phones first.
 
-| Use | Colour |
-| --- | --- |
-| Primary green (navbar, buttons) | `#96B95D` |
-| Hover green | `#5F8B7A` |
-| Charcoal (text, dark background) | `#2a2d2e` |
-| Parchment (Impressum background) | `#EFDEBF` |
-| Sand (content rows) | `#ECD5B2` |
+The official palette is "Throne of glory", drawn from how Scripture describes Jesus enthroned. It is a design interpretation; don't present it as something the Bible prescribes.
 
-White text on the primary green has low contrast (about 2.2:1). Use charcoal on it for body-sized text.
+| Colour | Hex | Use | Basis |
+| --- | --- | --- | --- |
+| Throne sapphire | `#1F3A8A` | Lead colour: hero areas, headings, links | Ezekiel 1:26, Exodus 24:10 |
+| Glory gold | `#D4A53A` | Main buttons, fine lines, logo | Revelation 1:13, 1 Kings 10:18 |
+| Fine linen | `#FBF8F1` | Page background, text on dark colours | Revelation 1:14, 19:14 |
+| Night sapphire | `#101B3D` | Body text, navbar, footer | Darker shade of the throne colour |
+| Jerusalem stone | `#E8D8B9` | Scripture panels, secondary sections | The city he reigns from |
+| Robe crimson | `#8E1B2C` | Rare accent: the cross, redemption, verse references | Revelation 19:13 |
+| Mount olive | `#5C6B33` | Next steps, growth | Zechariah 14:4 |
+
+- **Proportions:** roughly 55% linen, 25% sapphire and night, 10% stone, 5% gold, and very little olive or crimson. Too much gold looks like luxury branding.
+- **Contrast:** never put gold text on linen or stone, or linen text on gold (about 2:1 on linen). On gold, use night sapphire text. Gold text belongs on night sapphire. Olive text on stone is only for large text (4.2:1).
+- **No purple as a brand colour:** it is the colour Jesus was mocked in (John 19:2).
+
+The palette is applied to the static site as CSS variables in `index.html`. Carry it over to MkDocs.
+
+**Logo:** the "Morning star": the bright morning star (Revelation 22:16) over a hill, with a path leading up to it. Files in `assets/images/`:
+
+- `logo.svg` for light backgrounds, `logo-on-dark.svg` for dark ones.
+- `favicon.svg`, plus `/favicon.ico` (16, 32 and 48 px), use a bolder star so it stays clear when small.
+- `icon-192.png` and `icon-512.png` are the app icons.
+
+Don't recolour or distort the logo. Fonts and image style are undecided.
 
 `assets/images/home_jumbotron.svg` is the home page hero image. Prefer theme settings and a small `docs/stylesheets/extra.css` over overriding templates.
 
