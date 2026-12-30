@@ -131,3 +131,7 @@ dist
 
 # Astro
 .astro/
+
+# Custom WIP Folders
+tmp/
+
