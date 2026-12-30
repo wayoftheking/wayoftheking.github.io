@@ -1,5 +1,6 @@
 ---
 title: Impressum
+prev: false
 ---
 
 Angaben gemäß § 5 TMG

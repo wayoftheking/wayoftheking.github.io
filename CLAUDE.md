@@ -30,6 +30,8 @@ npm run build
 
 **Adding a page:** create it in both language folders with a `title` in its frontmatter (Starlight shows that as the heading, so don't add a `#` heading). Add it to `sidebar`, with its German label under `translations`. Links start with the language: `/en/...` or `/de/...`. Starlight would show the English page with a notice if a German one were missing; don't rely on that.
 
+**Bible studies:** one folder per book (`genesis/`, `ecclesiastes/` ...). Each study is titled "Book chapter:verses – Title" and starts with `## Notes` (German: `## Notizen`). After a `---` line come up to seven areas of life, always in this order: Elohim, Personal Development, Family, Qahal (Church), Work, Government, Universe. In German: Elohim, Persönliche Entwicklung, Familie, Qahal (Gemeinde), Arbeit, Regierung, Universum. Leave out areas that have no content; don't invent notes to fill them. `studies.md` explains the areas to readers. The owner's drafts are in `tmp/`, which is not in the repo; leave out anything there that only serves PDF building (`\newpage`, `theme.tex`, `build.sh`, `metadata.yaml`).
+
 **Impressum:** the site operates under German law. Keep it linked in the footer of every page, and don't change its wording unless asked. The terms exist only in English; the German page links to them.
 
 `atheists.md` is unfinished: it is built, but not in the sidebar and excluded from search (`pagefind: false`).

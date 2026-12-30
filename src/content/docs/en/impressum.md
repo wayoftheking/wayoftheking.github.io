@@ -1,5 +1,6 @@
 ---
 title: Terms & Conditions and Impressum
+prev: false
 ---
 
 ## Terms & Conditions
