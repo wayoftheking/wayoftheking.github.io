@@ -1,5 +1,5 @@
 
-const CACHE_NAME = 'wotk-v2';
+const CACHE_NAME = 'wotk-v3';
 const urlsToCache = [
   '/',
   '/index.html',
@@ -10,9 +10,8 @@ const urlsToCache = [
   '/favicon.ico',
   '/assets/images/favicon.svg',
   '/assets/images/logo-on-dark.svg',
-  '/assets/images/home_jumbotron.svg',
-  'https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css',
-  'https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js'
+  '/assets/images/hero.svg',
+  'https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css'
 ];
 
 self.addEventListener('install', event => {

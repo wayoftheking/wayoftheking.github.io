@@ -4,8 +4,8 @@
   "short_name": "WotK",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#101B3D",
-  "theme_color": "#101B3D",
+  "background_color": "#0B1230",
+  "theme_color": "#0B1230",
   "icons": [
     {
       "src": "/assets/images/icon-192.png",

@@ -8,7 +8,7 @@ Source for [wayoftheking.com](https://wayoftheking.com), hosted on GitHub Pages.
 
 MkDocs is **not set up yet**. The live site is still hand-written static HTML with no build step, served from the repo root. Update this file when that changes.
 
-- `index.html`: the shell (navbar, footer, all CSS). Its inline JS loads page fragments into `<main id="content">` using hash routes, so `#home` loads `home.html`.
+- `index.html`: the shell (header, footer, all CSS). Its inline JS loads page fragments into `<main id="content">` using hash routes, so `#home` loads `home.html`. New pages must be added to its `pages` list; this stops crafted links from loading outside content.
 - `home.html`, `impressum.html`, `atheists.html`: fragments, not full documents. `atheists.html` (videos for atheists) is unfinished work: its nav link is commented out.
 - `manifest.json`, `sw.js`: PWA support, with app icons in `assets/images/`.
 - `.replit`, `replit.nix`: left over from earlier development on Replit.
@@ -29,7 +29,7 @@ The theme, the deployment method and how the two languages are organised (URLs, 
 
 Things that will break if missed:
 
-- **Deployment:** a push to `main` is assumed to publish the live site. Check the Pages source setting before restructuring, and keep the current site working until the new one is ready to replace it.
+- **Deployment:** a push to `main` publishes the live site within a minute or two. Check the Pages source setting before restructuring, and keep the current site working until the new one is ready to replace it.
 - **Custom domain:** `CNAME` must survive. If deploying from a branch, it has to be in the built output, so put it in `docs/`.
 - **Service worker:** `sw.js` is network first, with a cache for offline use, and deletes old caches when it activates. Bump `CACHE_NAME` when the cached file list changes. When MkDocs replaces the site, ship a `/sw.js` that deletes the caches and unregisters itself; just removing the file would leave the old one running for returning visitors.
 - **Impressum:** the site operates under German law. Keep the Impressum and terms reachable from every page, and don't change their wording unless asked.
@@ -56,22 +56,26 @@ On each page, use one `#` title, short sections, descriptive link text, and alt 
 
 ## Design
 
-Majestic but calm: uncluttered and easy to read, on phones first.
+Majestic but calm, and contemporary: easy to read, on phones first.
+
+- One strong image or idea per screen, with generous space around it. Large serif headings, plain sans-serif body text, reading width about 46rem.
+- Avoid what made earlier versions look dated: flat blocks of navy, mustard and olive side by side, clip-art shapes, banded beige gradients, and default Bootstrap styling.
+- Gradients belong in the hero sky, not on buttons or panels.
 
 The official palette is "Throne of glory", drawn from how Scripture describes Jesus enthroned. It is a design interpretation; don't present it as something the Bible prescribes.
 
 | Colour | Hex | Use | Basis |
 | --- | --- | --- | --- |
-| Throne sapphire | `#1F3A8A` | Lead colour: hero areas, headings, links | Ezekiel 1:26, Exodus 24:10 |
-| Glory gold | `#D4A53A` | Main buttons, fine lines, logo | Revelation 1:13, 1 Kings 10:18 |
-| Fine linen | `#FBF8F1` | Page background, text on dark colours | Revelation 1:14, 19:14 |
-| Night sapphire | `#101B3D` | Body text, navbar, footer | Darker shade of the throne colour |
-| Jerusalem stone | `#E8D8B9` | Scripture panels, secondary sections | The city he reigns from |
-| Robe crimson | `#8E1B2C` | Rare accent: the cross, redemption, verse references | Revelation 19:13 |
-| Mount olive | `#5C6B33` | Next steps, growth | Zechariah 14:4 |
+| Throne sapphire | `#2746C7` | Lead colour: hero, links | Ezekiel 1:26, Exodus 24:10 |
+| Glory gold | `#F2C14E` | Logo, fine lines, hover and focus states | Revelation 1:13, 1 Kings 10:18 |
+| Fine linen | `#FAFAF7` | Page background, main button on dark areas, text on dark colours | Revelation 1:14, 19:14 |
+| Night sapphire | `#0B1230` | Text, header, footer | Darker shade of the throne colour |
+| Jerusalem stone | `#F1ECE2` | Scripture panels, secondary sections | The city he reigns from |
+| Robe crimson | `#B3263A` | Rare accent: the cross, redemption, verse references | Revelation 19:13 |
+| Mount olive | `#5F6F3A` | Next steps, growth | Zechariah 14:4 |
 
 - **Proportions:** roughly 55% linen, 25% sapphire and night, 10% stone, 5% gold, and very little olive or crimson. Too much gold looks like luxury branding.
-- **Contrast:** never put gold text on linen or stone, or linen text on gold (about 2:1 on linen). On gold, use night sapphire text. Gold text belongs on night sapphire. Olive text on stone is only for large text (4.2:1).
+- **Contrast:** never put gold text on linen or stone, or linen text on gold (1.6:1). On gold, use night sapphire text. Gold text belongs on night sapphire.
 - **No purple as a brand colour:** it is the colour Jesus was mocked in (John 19:2).
 
 The palette is applied to the static site as CSS variables in `index.html`. Carry it over to MkDocs.
@@ -82,9 +86,11 @@ The palette is applied to the static site as CSS variables in `index.html`. Carr
 - `favicon.svg`, plus `/favicon.ico` (16, 32 and 48 px), use a bolder star so it stays clear when small.
 - `icon-192.png` and `icon-512.png` are the app icons.
 
-Don't recolour or distort the logo. Fonts and image style are undecided.
+Don't recolour or distort the logo.
 
-`assets/images/home_jumbotron.svg` is the home page hero image. Prefer theme settings and a small `docs/stylesheets/extra.css` over overriding templates.
+**Fonts:** system font stacks, defined as `--font-display` and `--font-body` in `index.html`, so headings vary a little between devices. If a web font is added, host it in this repo; loading it from Google's servers sends visitors' IP addresses there, which is a known GDPR problem in Germany.
+
+`assets/images/hero.svg` is the home page hero: the logo as a landscape at dawn. `home_jumbotron.svg` is the earlier hero and is no longer used. Prefer theme settings and a small `docs/stylesheets/extra.css` over overriding templates.
 
 ## Working here
 
