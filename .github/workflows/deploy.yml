@@ -1,20 +1,30 @@
-name: Deploy site
+name: Deploy to GitHub Pages
+
 on:
   push:
-    branches:
-      - main
+    branches: [main]
+  workflow_dispatch:
+
 permissions:
-  contents: write
+  contents: read
+  pages: write
+  id-token: write
+
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.13"
-          cache: pip
+      - uses: actions/checkout@v7
       - name: Check that every page exists in English and German
-        run: diff <(cd docs/en && find . -name '*.md' | sort) <(cd docs/de && find . -name '*.md' | sort)
-      - run: pip install -r requirements.txt
-      - run: mkdocs gh-deploy --force --strict
+        run: diff <(cd src/content/docs/en && find . -type f | sort) <(cd src/content/docs/de && find . -type f | sort)
+      - uses: withastro/action@v6
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

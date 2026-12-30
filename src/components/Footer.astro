@@ -1,0 +1,30 @@
+---
+// Starlight's own footer, plus the legally required Impressum link and a
+// language link (the home page has no menu on phones).
+import Default from '@astrojs/starlight/components/Footer.astro';
+
+const locale = Astro.locals.starlightRoute.locale ?? 'en';
+const other = locale === 'de' ? { code: 'en', label: 'English' } : { code: 'de', label: 'Deutsch' };
+// Same page in the other language; its home page when there is none (404)
+const rest = Astro.url.pathname.match(/^\/(?:en|de)(\/.*)$/)?.[1] ?? '/';
+const otherPath = `/${other.code}${rest}`;
+---
+
+<Default />
+<p class="site-links">
+	<a href={`/${locale}/impressum/`}>Impressum</a>
+	<a href={otherPath} hreflang={other.code} lang={other.code}>{other.label}</a>
+</p>
+
+<style>
+	.site-links {
+		display: flex;
+		justify-content: center;
+		gap: 1.5rem;
+		margin-top: 1.5rem;
+		font-size: var(--sl-text-sm);
+	}
+	.site-links a {
+		color: inherit;
+	}
+</style>

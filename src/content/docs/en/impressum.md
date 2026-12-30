@@ -1,8 +1,6 @@
 ---
-title: Impressum
+title: Terms & Conditions and Impressum
 ---
-
-# Terms & Conditions and Impressum
 
 ## Terms & Conditions
 
@@ -48,7 +46,7 @@ For questions or concerns regarding these Terms and Conditions, please send an e
 
 ## Impressum
 
-<div lang="de" data-search-exclude markdown>
+<div lang="de">
 
 Angaben gemäß § 5 TMG
 

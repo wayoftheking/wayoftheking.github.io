@@ -2,8 +2,6 @@
 title: Impressum
 ---
 
-# Impressum
-
 Angaben gemäß § 5 TMG
 
 Vertreten durch:
@@ -32,4 +30,4 @@ Durch Anklicken eines Links auf dieser Website erklären Sie sich damit einverst
 
 ## Allgemeine Geschäftsbedingungen
 
-Die Geschäftsbedingungen gibt es derzeit nur auf Englisch: [Terms & Conditions](/impressum/#terms-conditions).
+Die Geschäftsbedingungen gibt es derzeit nur auf Englisch: [Terms & Conditions](/en/impressum/#terms--conditions).

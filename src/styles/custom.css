@@ -1,0 +1,147 @@
+/* Way of the King: "Throne of glory" palette, applied through Starlight's own variables */
+:root {
+	--wotk-sapphire: #2746c7;
+	--wotk-gold: #f2c14e;
+	--wotk-linen: #fafaf7;
+	--wotk-night: #0b1230;
+	--wotk-stone: #f1ece2;
+	--wotk-crimson: #b3263a;
+	--wotk-olive: #5f6f3a;
+	--wotk-font-display: ui-serif, 'New York', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+}
+
+/* Dark mode, and the header in both modes */
+:root,
+.header {
+	--sl-color-white: var(--wotk-linen);
+	--sl-color-gray-1: #eceef6;
+	--sl-color-gray-2: #c9cee2;
+	--sl-color-gray-3: #98a2c8;
+	--sl-color-gray-4: #4e5a8c;
+	--sl-color-gray-5: #26315f;
+	--sl-color-gray-6: #131c42;
+	--sl-color-black: var(--wotk-night);
+	--sl-color-accent-low: #14256b;
+	--sl-color-accent: #5b7be8;
+	--sl-color-accent-high: #bccaf8;
+	--sl-color-text: var(--sl-color-gray-2);
+	--sl-color-text-accent: var(--sl-color-accent-high);
+	--sl-color-bg-nav: var(--wotk-night);
+	--sl-color-hairline-shade: var(--wotk-night);
+	--wotk-panel: var(--sl-color-gray-6);
+}
+
+/* Light mode */
+:root[data-theme='light'] {
+	--sl-color-white: var(--wotk-night);
+	--sl-color-gray-1: #151d3d;
+	--sl-color-gray-2: #262f52;
+	--sl-color-gray-3: #4a5273;
+	--sl-color-gray-4: #7f86a0;
+	--sl-color-gray-5: #cfcfd3;
+	--sl-color-gray-6: #ebe7de;
+	--sl-color-gray-7: #f5f2eb;
+	--sl-color-black: var(--wotk-linen);
+	--sl-color-accent-low: #dfe5fa;
+	--sl-color-accent: var(--wotk-sapphire);
+	--sl-color-accent-high: #14256b;
+	--sl-color-text-accent: var(--wotk-sapphire);
+	--sl-color-bg-sidebar: var(--wotk-linen);
+	--sl-color-hairline-shade: var(--sl-color-gray-6);
+	--wotk-panel: var(--wotk-stone);
+}
+
+/* Typography */
+h1,
+.sl-markdown-content :is(h2, h3, h4) {
+	font-family: var(--wotk-font-display);
+	font-weight: 500;
+	letter-spacing: -0.02em;
+	text-wrap: balance;
+}
+
+/* Header */
+.header .site-title {
+	color: var(--wotk-linen);
+}
+
+/* Scripture quotations: a normal Markdown blockquote */
+.sl-markdown-content blockquote {
+	padding: 1rem 1.5rem;
+	border-inline-start: 0.25rem solid var(--wotk-gold);
+	background-color: var(--wotk-panel);
+	font-family: var(--wotk-font-display);
+	font-size: 1.15em;
+}
+
+.sl-markdown-content .video {
+	width: 100%;
+	height: auto;
+	aspect-ratio: 16 / 9;
+	border: 0;
+	border-radius: 0.75rem;
+}
+
+/* Home page: the dawn scene fills the screen, with the footer on the dark hill */
+[data-has-hero] main {
+	padding: 0;
+}
+
+[data-has-hero] .content-panel {
+	display: flex;
+	/* Tall enough that the text never overlaps the star in the picture */
+	min-height: max(100svh - var(--sl-nav-height), 44rem, 24rem + 30vw);
+	padding-bottom: 1.5rem;
+	background: var(--wotk-night) url('../assets/hero.svg') center bottom / cover no-repeat;
+	color: var(--wotk-linen);
+}
+
+[data-has-hero] .content-panel .sl-container {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+}
+
+[data-has-hero] .hero {
+	display: block;
+	flex: 1;
+	padding-block: clamp(2.5rem, 9vh, 6rem) 0;
+}
+
+[data-has-hero] .hero :is(.copy, .stack) {
+	align-items: center;
+	text-align: center;
+}
+
+[data-has-hero] .hero h1 {
+	max-width: 17ch;
+	color: inherit;
+	font-size: clamp(2.4rem, 5.2vw, 4.5rem);
+	line-height: 1.12;
+}
+
+[data-has-hero] .hero .tagline {
+	color: inherit;
+	font-size: 1.1rem;
+}
+
+[data-has-hero] .hero .actions {
+	justify-content: center;
+}
+
+[data-has-hero] .hero .actions a {
+	border-color: var(--wotk-linen);
+	background-color: var(--wotk-linen);
+	color: var(--wotk-night);
+	font-weight: 600;
+}
+
+[data-has-hero] .hero .actions a:is(:hover, :focus-visible) {
+	border-color: var(--wotk-gold);
+	background-color: var(--wotk-gold);
+}
+
+/* Keep the links clear of the golden path */
+[data-has-hero] .site-links {
+	justify-content: space-between;
+}

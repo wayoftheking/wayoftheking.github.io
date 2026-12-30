@@ -1,10 +1,7 @@
 ---
 title: Videos for Atheists
-search:
-  exclude: true
+pagefind: false
 ---
-
-# Videos for Atheists
 
 <iframe class="video" src="https://www.youtube.com/embed/otrqzITuSqE" title="John Lennox on the existence of God" loading="lazy" allowfullscreen></iframe>
 

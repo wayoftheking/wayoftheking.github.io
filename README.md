@@ -1,22 +1,21 @@
-# wayoftheking.com
+# docs.wayoftheking.com
 
-Bible-based content to help people follow Jesus, in English and German. Built with [MkDocs](https://www.mkdocs.org/) and [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/).
+Bible-based content to help people follow Jesus, in English and German. Built with [Starlight](https://starlight.astro.build/).
 
 ## Preview locally
 
-Needs Python 3.11 or newer.
+Needs [Node.js](https://nodejs.org/) 22.23.4 or newer (24 recommended).
 
 ```bash
-python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt
-.venv/bin/mkdocs serve
+npm install
+npm run dev
 ```
 
-Then open http://localhost:8000.
+Then open http://localhost:4321.
 
 ## Add a page
 
-1. Create the page with the same filename in `docs/en/` and `docs/de/`.
-2. Add it to `nav` in `mkdocs.yml`, and its German menu title to `nav_translations`.
+1. Create the page with the same filename in `src/content/docs/en/` and `src/content/docs/de/`.
+2. Add it to `sidebar` in `astro.config.mjs`, with its German label under `translations`.
 
 See `CLAUDE.md` for content and design guidelines.

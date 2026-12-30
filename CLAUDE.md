@@ -1,40 +1,39 @@
 # Way of the King
 
-Source for [wayoftheking.com](https://wayoftheking.com), hosted on GitHub Pages.
+Source for [docs.wayoftheking.com](https://docs.wayoftheking.com), hosted on GitHub Pages.
 
-**Goal:** a beautiful MkDocs site of Bible-based content that helps people on their path in following Jesus.
+**Goal:** a beautiful site of Bible-based content that helps people on their path in following Jesus.
 
 ## How the site is built
 
-Standard MkDocs 1.6 with the Material theme and the `mkdocs-static-i18n` plugin. **Keep it standard:** use documented settings, Markdown and `docs/stylesheets/extra.css`. No template overrides, hooks or custom JavaScript unless the owner agrees.
+[Starlight](https://starlight.astro.build/), on Astro. **Keep it standard:** use documented settings, Markdown and `src/styles/custom.css`. Ask the owner before adding component overrides, plugins or custom scripts beyond what is listed here.
 
-- `mkdocs.yml`: all configuration. `requirements.txt`: pinned versions.
-- `docs/en/`, `docs/de/`: the content, with identical filenames in both. English is published at `/`, German at `/de/`.
-- `docs/assets/`, `docs/stylesheets/`: shared by both languages.
-- `docs/CNAME`: the custom domain. Must stay, or the domain stops working.
-- `docs/sw.js`: removes the service worker that the pre-MkDocs site left in visitors' browsers. Must stay.
-- `.github/workflows/deploy.yml`: on each push to `main`, checks that every page has its partner, then runs `mkdocs gh-deploy --strict`, which publishes to the `gh-pages` branch. GitHub Pages must be set to serve `gh-pages` from `/ (root)`.
+- `astro.config.mjs`: all configuration, including languages and the sidebar.
+- `src/content/docs/en/`, `src/content/docs/de/`: the content, with identical filenames in both. Published at `/en/` and `/de/`; `/` redirects to `/en/`.
+- `src/styles/custom.css`: the corporate identity. `src/assets/`: images processed by the build. `public/`: files copied as they are.
+- `src/components/Footer.astro`: the only component override. It extends Starlight's footer with the Impressum link, which must be on every page, and a language link, because the home page has no menu on phones.
+- `public/CNAME`: the custom domain, `docs.wayoftheking.com`.
+- `.github/workflows/deploy.yml`: on each push to `main`, checks that every page has its partner, then builds and deploys. GitHub Pages must have its source set to "GitHub Actions".
+- `package-lock.json`: must be committed; the deploy action needs it.
 - `.replit`, `replit.nix`, `cors_http_test_server.py`: unused leftovers.
 
-Python 3.11 or newer is needed. Preview, then check before publishing:
+Needs Node.js 22.23.4 or newer. Preview, then build before publishing:
 
 ```bash
-.venv/bin/mkdocs serve
+npm run dev
 ```
 
 ```bash
-.venv/bin/mkdocs build --strict
+npm run build
 ```
 
-**Adding a page:** create it in both language folders, add it to `nav` in `mkdocs.yml` (paths are relative to the language folder), and add its German menu title to `nav_translations`. Link within a language with relative `.md` links, and across languages with absolute URLs such as `/impressum/`. Never commit `site/`.
+**Adding a page:** create it in both language folders with a `title` in its frontmatter (Starlight shows that as the heading, so don't add a `#` heading). Add it to `sidebar`, with its German label under `translations`. Links start with the language: `/en/...` or `/de/...`. Starlight would show the English page with a notice if a German one were missing; don't rely on that.
 
-**Lifespan:** Material for MkDocs is supported until 5 May 2027, MkDocs 1.x is unmaintained, and the i18n plugin is frozen. The owner chose MkDocs knowing this. Staying close to standard Markdown and settings keeps a later move, for example to Zensical, simple.
+**wayoftheking.com is a separate site:** a static landing page, published from the `main` branch of `wayoftheking/wayoftheking.github.io`. A GitHub Pages repository can only have one custom domain, so the two sites need separate repositories.
 
 **Impressum:** the site operates under German law. Keep it linked in the footer of every page, and don't change its wording unless asked. The terms exist only in English; the German page links to them.
 
-**Search:** the plugin builds one search index for both languages, so results can come from either. This is a known limit; don't work around it with custom code.
-
-`atheists.md` is unfinished: it is built but listed under `not_in_nav` and excluded from search.
+`atheists.md` is unfinished: it is built, but not in the sidebar and excluded from search (`pagefind: false`).
 
 ## Content
 
@@ -51,7 +50,7 @@ Readers range from people exploring faith, including sceptics, to committed foll
 - **Fully bilingual:** every page needs an English and a German version. Add, change or remove both together, and link each to the other. If one can't be finished, say so instead of publishing half a pair.
 - **Translate meaning, not words.** The German should read naturally. Take Bible quotations from the translation for that language; never translate a verse yourself. Where WEB and the Elberfelder differ in a way that affects the point, adjust the surrounding text.
 
-On each page, use one `#` title, short sections, descriptive link text, and alt text for images. Where it fits, close with something to reflect on or do, and a link to the next page.
+On each page, use short sections with `##` headings, descriptive link text, and alt text for images. Where it fits, close with something to reflect on or do, and a link to the next page.
 
 ## Design
 
@@ -77,18 +76,18 @@ The official palette is "Throne of glory", drawn from how Scripture describes Je
 - **Contrast:** never put gold text on linen or stone, or linen text on gold (1.6:1). On gold, use night sapphire text. Gold text belongs on night sapphire.
 - **No purple as a brand colour:** it is the colour Jesus was mocked in (John 19:2).
 
-The palette is applied in `docs/stylesheets/extra.css`, mostly through Material's own colour variables. Write Scripture quotations as normal Markdown blockquotes; they are styled as stone panels.
+The palette is applied in `src/styles/custom.css`, mostly through Starlight's own colour variables, for light and dark mode. The header stays night sapphire in both. Write Scripture quotations as normal Markdown blockquotes; they are styled as stone panels.
 
-**Logo:** the "Morning star": the bright morning star (Revelation 22:16) over a hill, with a path leading up to it. Files in `docs/assets/images/`:
+**Logo:** the "Morning star": the bright morning star (Revelation 22:16) over a hill, with a path leading up to it. Files:
 
-- `logo.svg` for light backgrounds, `logo-on-dark.svg` for dark ones.
-- `favicon.svg`, plus `/favicon.ico` (16, 32 and 48 px), use a bolder star so it stays clear when small.
+- `src/assets/logo.svg` for light backgrounds, `src/assets/logo-on-dark.svg` for dark ones.
+- `public/favicon.svg` and `public/favicon.ico` (16, 32 and 48 px) use a bolder star so it stays clear when small.
 
 Don't recolour or distort the logo.
 
-**Fonts:** system font stacks, defined in `extra.css`, with `font: false` in `mkdocs.yml` so Material does not load Google Fonts, so headings vary a little between devices. If a web font is added, host it in this repo; loading it from Google's servers sends visitors' IP addresses there, which is a known GDPR problem in Germany.
+**Fonts:** system fonts only, so headings vary a little between devices. If a web font is added, host it in this repo; loading it from Google's servers sends visitors' IP addresses there, which is a known GDPR problem in Germany.
 
-`docs/assets/images/hero.svg` is the home page hero: the logo as a landscape at dawn. `home_jumbotron.svg` is the earlier hero and is no longer used.
+`src/assets/hero.svg` is the home page hero: the logo as a landscape at dawn.
 
 ## Working here
 
