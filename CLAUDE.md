@@ -90,7 +90,7 @@ Don't recolour or distort the logo.
 
 **Fonts:** system fonts only, so headings vary a little between devices. If a web font is added, host it in this repo; loading it from Google's servers sends visitors' IP addresses there, which is a known GDPR problem in Germany.
 
-`src/assets/hero.svg` is the home page hero: the logo as a landscape at dawn.
+The home page hero is the logo as a landscape. Dark mode shows it at dawn (`src/assets/hero.svg`, linen text); light mode shows the same scene on a sunny day (`src/assets/hero-day.svg`, night sapphire text and a sapphire button). If you change the composition of one, change the other.
 
 ## Working here
 
