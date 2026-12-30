@@ -82,7 +82,7 @@ h1,
 	border-radius: 0.75rem;
 }
 
-/* Home page: the scene fills the first screen, with the about section below. Dawn in dark mode, a sunny day in light mode */
+/* Home page: the scene fills the first screen, with the about section below. A starry night in dark mode, a sunny day in light mode */
 [data-has-hero] main {
 	overflow-x: clip;
 }
@@ -96,9 +96,9 @@ h1,
 	width: 100vw;
 	margin-inline: calc(50% - 50vw);
 	/* Tall enough that the text never overlaps the star in the picture */
-	min-height: max(100svh - var(--sl-nav-height) - 3rem, 42rem, 24rem + 30vw);
+	min-height: max(100svh - var(--sl-nav-height) - 3rem, 46rem, 24rem + 33vw);
 	padding: clamp(2.5rem, 9vh, 6rem) 1.5rem 0;
-	background: var(--wotk-night) url('../assets/hero.svg') center bottom / cover no-repeat;
+	background: var(--wotk-night) url('../assets/hero-night.webp') center bottom / cover no-repeat;
 	color: var(--wotk-linen);
 }
 
@@ -111,6 +111,10 @@ h1,
 [data-has-hero] .hero :is(.copy, .stack) {
 	align-items: center;
 	text-align: center;
+}
+
+[data-has-hero] .hero :is(h1, .tagline) {
+	text-shadow: 0 0 1.5rem rgb(11 18 48 / 45%), 0 1px 3px rgb(11 18 48 / 35%);
 }
 
 [data-has-hero] .hero h1 {
@@ -137,20 +141,11 @@ h1,
 }
 
 [data-theme='light'][data-has-hero] .hero {
-	background-color: #a9d0fa;
-	background-image: url('../assets/hero-day.svg');
-	color: var(--wotk-night);
+	background-color: #2a6cc0;
+	background-image: url('../assets/hero-day.webp');
 }
 
-[data-theme='light'][data-has-hero] .hero .actions a {
-	border-color: var(--wotk-sapphire);
-	background-color: var(--wotk-sapphire);
-	color: var(--wotk-linen);
-}
-
-[data-has-hero] .hero .actions a:is(:hover, :focus-visible),
-[data-theme='light'][data-has-hero] .hero .actions a:is(:hover, :focus-visible) {
+[data-has-hero] .hero .actions a:is(:hover, :focus-visible) {
 	border-color: var(--wotk-gold);
 	background-color: var(--wotk-gold);
-	color: var(--wotk-night);
 }

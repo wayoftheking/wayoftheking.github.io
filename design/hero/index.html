@@ -1,0 +1,16 @@
+<!doctype html><title>render</title><canvas id=c></canvas><pre id=l></pre><script>
+const log=m=>{l.textContent+=m+'\n'};
+async function go(W,H,AA,night,name){
+ const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('webgl2',{preserveDrawingBuffer:true,antialias:false});if(!g)return 'no webgl2';
+ const src=await(await fetch('scene.glsl?'+Date.now())).text();const sh=(t,s)=>{const x=g.createShader(t);g.shaderSource(x,s);g.compileShader(x);if(!g.getShaderParameter(x,g.COMPILE_STATUS))throw g.getShaderInfoLog(x);return x};
+ const p=g.createProgram();g.attachShader(p,sh(g.VERTEX_SHADER,'#version 300 es\nvoid main(){vec2 p=vec2(gl_VertexID%2*4-1,gl_VertexID/2*4-1);gl_Position=vec4(p,0,1);}'));g.attachShader(p,sh(g.FRAGMENT_SHADER,src));g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS))throw g.getProgramInfoLog(p);
+ g.useProgram(p);const u=n=>g.getUniformLocation(p,n);g.uniform2f(u('R'),W,H);g.uniform1f(u('N'),night);g.enable(g.SCISSOR_TEST);
+ const px=new Uint8Array(4),acc=new Float32Array(W*H*4),buf=new Uint8Array(W*H*4),T=160;const n=AA*AA;
+ for(let a=0;a<n;a++){g.uniform2f(u('J'),((a%AA)+.5)/AA-.5,(Math.floor(a/AA)+.5)/AA-.5);
+  for(let y=0;y<H;y+=T)for(let x=0;x<W;x+=T){g.scissor(x,y,T,T);g.drawArrays(g.TRIANGLES,0,3);g.readPixels(x,y,1,1,g.RGBA,g.UNSIGNED_BYTE,px);}
+  g.readPixels(0,0,W,H,g.RGBA,g.UNSIGNED_BYTE,buf);for(let i=0;i<acc.length;i++)acc[i]+=buf[i];await new Promise(r=>setTimeout(r,0));}
+ const d=new ImageData(W,H);for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=(y*W+x)*4,j=((H-1-y)*W+x)*4;const z=(Math.random()+Math.random()-1)*.9;for(let k=0;k<3;k++)d.data[j+k]=acc[i+k]/n+z;d.data[j+3]=255;}
+ const q=document.createElement('canvas');q.width=W;q.height=H;q.getContext('2d').putImageData(d,0,0);const b=await new Promise(r=>q.toBlob(r,'image/png'));
+ await fetch('/save/'+name,{method:'POST',body:b});return name+' '+g.getError()+' '+b.size;}
+async function both(W,H,AA){const t=performance.now();try{const a=await go(W,H,AA,0,'day.png');const b=await go(W,H,AA,1,'night.png');log(a+' | '+b+' | '+Math.round(performance.now()-t)+'ms')}catch(e){log('ERR '+e)}return l.textContent}
+</script>

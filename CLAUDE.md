@@ -10,6 +10,7 @@ Source for [wayoftheking.com](https://wayoftheking.com), hosted on GitHub Pages.
 
 - `astro.config.mjs`: all configuration, including languages and the sidebar.
 - `src/content/docs/en/`, `src/content/docs/de/`: the content, with identical filenames in both. Published at `/en/` and `/de/`; `/` redirects to `/en/`.
+- `design/hero/`: the source of the home page pictures; not part of the site.
 - `src/styles/custom.css`: the corporate identity. `src/assets/`: images processed by the build. `public/`: files copied as they are.
 - `src/components/`: the only two component overrides. `SiteTitle.astro` adds the "Docs" button to the header (same label in German), which opens the Bible Notes. `Footer.astro` extends Starlight's footer with the Impressum link, which must be on every page, and a language link, because the home page has no menu on phones.
 - `public/CNAME`: the custom domain, `wayoftheking.com`.
@@ -90,7 +91,7 @@ Don't recolour or distort the logo.
 
 **Fonts:** system fonts only, so headings vary a little between devices. If a web font is added, host it in this repo; loading it from Google's servers sends visitors' IP addresses there, which is a known GDPR problem in Germany.
 
-The home page hero is the logo as a landscape. Dark mode shows it at dawn (`src/assets/hero.svg`, linen text); light mode shows the same scene on a sunny day (`src/assets/hero-day.svg`, night sapphire text and a sapphire button). If you change the composition of one, change the other.
+The home page hero is the logo as a realistic landscape: the gold star over a hill, with a path leading up to it. Light mode shows a sunny day (`src/assets/hero-day.webp`), dark mode a starry night (`src/assets/hero-night.webp`). The star has the logo's exact shape and must always stand out clearly: keep clouds, glow and text away from it. Text on both is linen. Both pictures are rendered from one 3D scene in `design/hero/`: run `python3 serve.py` there, open `http://localhost:4555`, run `await both(2880, 1800, 2)` in the browser console, then convert the two PNGs to WebP.
 
 ## Working here
 
