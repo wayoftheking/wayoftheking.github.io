@@ -19,3 +19,7 @@ Then open http://localhost:4321.
 2. Add it to `sidebar` in `astro.config.mjs`, with its German label under `translations`.
 
 See `CLAUDE.md` for content and design guidelines.
+
+## License
+
+[Creative Commons Zero (CC0) 1.0 Universal](LICENSE): you may copy, change and share everything in this repository, for any purpose, without asking.

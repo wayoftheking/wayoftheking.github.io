@@ -142,7 +142,8 @@ h1,
 
 [data-theme='light'][data-has-hero] .hero {
 	background-color: #2a6cc0;
-	background-image: url('../assets/hero-day.webp');
+	/* The tint keeps the text readable on wide screens */
+	background-image: linear-gradient(rgb(11 18 48 / 22%) 36%, transparent 50%), url('../assets/hero-day.webp');
 }
 
 [data-has-hero] .hero .actions a:is(:hover, :focus-visible) {

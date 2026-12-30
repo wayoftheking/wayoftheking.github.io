@@ -16,6 +16,7 @@ Source for [wayoftheking.com](https://wayoftheking.com), hosted on GitHub Pages.
 - `public/CNAME`: the custom domain, `wayoftheking.com`.
 - `public/sw.js`: removes the service worker that the pre-Starlight site left in visitors' browsers. Must stay.
 - `.github/workflows/deploy.yml`: on each push to `main`, checks that every page has its partner, then builds and deploys. GitHub Pages must have its source set to "GitHub Actions".
+- `LICENSE`: Creative Commons Zero (CC0 1.0), for the whole repository. Only add material that can be released under it.
 - `package-lock.json`: must be committed; the deploy action needs it.
 - `.replit`, `replit.nix`, `cors_http_test_server.py`: unused leftovers.
 
@@ -91,7 +92,7 @@ Don't recolour or distort the logo.
 
 **Fonts:** system fonts only, so headings vary a little between devices. If a web font is added, host it in this repo; loading it from Google's servers sends visitors' IP addresses there, which is a known GDPR problem in Germany.
 
-The home page hero is the logo as a realistic landscape: the gold star over a hill, with a path leading up to it. Light mode shows a sunny day (`src/assets/hero-day.webp`), dark mode a starry night (`src/assets/hero-night.webp`). The star has the logo's exact shape and must always stand out clearly: keep clouds, glow and text away from it. Text on both is linen. Both pictures are rendered from one 3D scene in `design/hero/`: run `python3 serve.py` there, open `http://localhost:4555`, run `await both(2880, 1800, 2)` in the browser console, then convert the two PNGs to WebP.
+The home page hero is the logo as a realistic landscape: the shining star over a hill, with a path leading up to it. Light mode shows a sunny day (`src/assets/hero-day.webp`), dark mode a starry night (`src/assets/hero-night.webp`). The star has the logo's shape and must always stand out clearly: keep clouds and text away from it. It is a light source inside the scene (soft edges, light and shadows on the hill), never a flat shape added on top. Text on both is linen. Both pictures are rendered from one 3D scene in `design/hero/`: run `python3 serve.py` there, open `http://localhost:4555`, run `await both(2880, 1800, 2)` in the browser console, then convert the two PNGs to WebP.
 
 ## Working here
 

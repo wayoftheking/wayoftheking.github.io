@@ -58,7 +58,7 @@ vec3 sky(vec2 s){float y=clamp((s.y-HZ)/1.4,0.,1.);vec3 c;
 vec3 starGlow(vec2 s){vec2 d=s-STAR;float r=length(d);vec3 w=N<.5?mix(vec3(1.,.93,.78),vec3(1.,.74,.36),smoothstep(.02,.40,r)):mix(vec3(1.,.93,.80),vec3(.95,.66,.38),smoothstep(.02,.45,r));
  float g=(N<.5?.13:.10)*exp(-r*3.0)+(N<.5?.16:.17)*exp(-r*8.)+.25*exp(-r*38.);
  float a=atan(d.y,d.x);float ray=.55*n2(vec2(a*9.+20.,1.3))+.45*n2(vec2(a*23.+50.,4.7));
- g+=pow(ray,3.)*exp(-r*3.3)*1.25*(N<.5?.42:.30)*smoothstep(.10,.32,r);
+ g+=pow(ray,3.)*exp(-r*3.3)*1.25*(N<.5?.42:.30)*smoothstep(.0,.30,r);
  return w*g;}
 const float U=.0062;
 float starShape(vec2 s){vec2 d=(s-STAR)/U;d.x=abs(d.x);float L=d.y>0.?26.:36.;float y=abs(d.y);
@@ -66,8 +66,13 @@ float starShape(vec2 s){vec2 d=(s-STAR)/U;d.x=abs(d.x);float L=d.y>0.?26.:36.;fl
  float a=(5.-0.)*(y-L)-(5.-L)*(d.x-0.);a/=length(vec2(5.,L-5.));
  float b=(24.-5.)*(y-5.)-(0.-5.)*(d.x-5.);b/=length(vec2(19.,5.));
  return -(d.x<y*1.0?a:b);} // inside > 0, in logo units
-vec3 starCol(vec2 s){vec2 d=(s-STAR)/U;float r=length(d*vec2(1.05,d.y>0.?.95:.72));
- return mix(vec3(1.,.985,.92),N<.5?vec3(.968,.775,.31):vec3(.965,.775,.33),smoothstep(1.5,15.,r));}
+vec3 starLight(vec2 s){float k=starShape(s);vec2 d=(s-STAR)/U;float r=length(d*vec2(1.05,d.y>0.?.95:.72));
+ float core=exp(-r*r*.012),arm=exp(-r*.085);                     // bright heart, arms thinning out into light
+ float body=smoothstep(-1.1,2.6,k);                               // soft edge, no outline
+ float near=exp(min(k,0.)*.50)*arm,wide=exp(-r*.060),haze=exp(-length((s-STAR)*vec2(.75,1.25))*4.2);
+ vec2 a=abs(d);float gl=exp(-a.x*2.2)*exp(-a.y*.052)+.8*exp(-a.y*2.2)*exp(-a.x*.062);
+ vec3 hot=vec3(1.,.94,.80),gold=N<.5?vec3(1.,.77,.36):vec3(1.,.70,.30);
+ return mix(gold,hot,clamp(core*1.4,0.,1.))*body*(5.5*core+3.0*arm+.35)+gold*near*.85+gold*wide*(N<.5?.42:.40)+gold*haze*(N<.5?.20:.13)+hot*gl*.60;}
 vec3 stars(vec2 s){vec3 c=vec3(0);
  // Milky Way: a band rising from the right of the star to the upper left
  vec2 u=normalize(vec2(-.30,.95));vec2 b0=s-vec2(1.02,-.05);float al=dot(b0,u),ac=dot(b0,vec2(-u.y,u.x));ac+=.10*(fbm(s*1.7+3.,4)-.5);
@@ -121,22 +126,25 @@ void main(){vec2 s=(2.*(gl_FragCoord.xy+J)-R)/R.y;vec3 ro=vec3(0,0,0),rd=normali
   if(N<.5){float cs=smoothstep(.36,.62,fbm(p.xz*.011+vec2(5.,2.),4));cs=mix(.38,1.,p.z<100.?mix(1.,cs,.55):cs);
    c=al*(vec3(3.5,2.55,1.45)*df*sh*cs+vec3(.22,.34,.60)*ao+vec3(.25,.22,.12)*max(-n.y*.5+.5,0.));
    c+=al*trans*vec3(1.5,1.45,.5)*pow(max(dot(rd,l)*.5+.5,0.),2.)*sh*.75;
-   float cg=exp(-pow(p.x/16.,2.))*smoothstep(48.,86.,p.z)*step(p.z,130.);c+=al*vec3(1.5,1.25,.75)*cg*.8;
+   float cg=exp(-pow(p.x/16.,2.))*smoothstep(48.,86.,p.z)*step(p.z,130.);
   }else{
    vec3 st=vec3(1.0,.80,.52);float rim=pow(1.-max(dot(n,-rd),0.),3.);
    float cg=exp(-pow(p.x/15.,2.))*smoothstep(35.,88.,p.z)*step(p.z,130.);
    al=mix(vec3(dot(al,vec3(.35,.5,.15))),al,mix(.45,1.,pathM));c=al*mix(vec3(.10,.24,.95),vec3(.30,.26,.30),pathM)*ao*.70;c+=al*mix(vec3(.26,.50,1.55),vec3(.7,.55,.35),pathM)*max(dot(n,normalize(vec3(-.4,.7,-.2))),0.)*.34;
-   c+=al*st*(df*sh*.55+cg*1.5);c+=st*rim*(id>.5?.10:.05)*(sh*.6+cg);
-   c+=pathM*vec3(1.,.60,.17)*(.05+.34*smoothstep(26.,88.,p.z))*(.25+1.2*al.r);}
+   c+=al*st*df*sh*.25;c+=st*rim*(id>.5?.10:.05)*sh*.4;
+   c+=pathM*vec3(1.,.60,.17)*(.008+.05*smoothstep(26.,88.,p.z))*(.25+1.2*al.r);}
+  if(p.z<130.){if(N>.5)al=mix(al,mix(vec3(dot(al,vec3(.4,.5,.1))),al,.62)*.72,pathM);vec3 P=vec3(0.,12.5,83.);vec3 v=P-p;float D=length(v);v/=D;float q=max(dot(n,v)*.75+.25,0.);if(id>.5)q=max(dot(n,v)*.6+.4,0.);
+   float ss=mix(.06,1.,shadow(p+n*.08,v));float at=1./(1.+D*D*(N<.5?.0042:.0030));vec3 W=N<.5?vec3(1.,.80,.48):vec3(1.,.68,.32);
+   c+=al*W*q*ss*at*(N<.5?6.5:15.);
+   float rm=pow(1.-max(dot(n,-rd),0.),2.5)*max(dot(v,rd)*.5+.5,0.);c+=W*rm*at*ss*(id>.5?.50:.05);}
   // aerial perspective and valley mist
   float fd=N<.5?.00095:.0012;float fg=1.-exp(-max(t-70.,0.)*fd);float mist=exp(-max(p.y+16.,0.)*.055)*smoothstep(110.,330.,t)*(.55+.45*fbm(p.xz*.012,4));
   vec3 fc=N<.5?mix(vec3(.30,.46,.72),vec3(.88,.72,.48),.10+.6*back):mix(vec3(.030,.068,.22),vec3(.50,.31,.12),.85*pow(back,5.));
   c=mix(c,fc,clamp(fg+mist*(N<.5?.55:.7),0.,.96));
  }
  vec3 g=starGlow(s);c+=g*(t<0.?1.:exp(-t*.0)*(t<150.?.28:.75));
- if(t<0.||t>150.){float k=starShape(s);c+=vec3(1.,.70,.25)*(N<.5?.20:.35)*exp(-max(-k,0.)*.55);}
+ {vec3 L=starLight(s);c+=(t<0.||t>150.)?L:L*mix(.10,.42,smoothstep(-.50,-.37,s.y));} // in front of the hill only its glare remains
  // grade: soft shoulder, slight contrast and vignette
  c*=N<.5?.76:.90;c=mix(c,vec3(dot(c,vec3(.3,.6,.1))),-.12);c=max(c,0.);c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14);
  c=pow(clamp(c,0.,1.),vec3(1./2.2));c=mix(c,c*c*(3.-2.*c),.25);c*=1.-.16*pow(length(s*vec2(.55,.75)),3.);
- if(t<0.||t>150.)c=mix(c,starCol(s),smoothstep(-.12,.12,starShape(s)));
  o=vec4(c,1);}

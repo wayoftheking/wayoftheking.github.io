@@ -23,7 +23,7 @@ All information shared during coaching sessions will be treated with the utmost 
 
 ### 5\. Intellectual Property
 
-All content on the wayoftheking.com website, including but not limited to text, graphics, logos, images, and audio clips, is the property of wayoftheking.com and is protected by copyright laws.
+Unless otherwise noted, all content on wayoftheking.com is released under [Creative Commons Zero (CC0) 1.0](https://creativecommons.org/publicdomain/zero/1.0/). You may copy, change and share it for any purpose, without asking.
 
 ### 6\. Limitation of Liability
 
@@ -67,7 +67,7 @@ Unser Angebot enthält Links zu externen Webseiten Dritter, auf deren Inhalte wi
 
 #### Urheberrecht
 
-Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechtes bedürfen der schriftlichen Zustimmung des jeweiligen Autors bzw. Erstellers. Downloads und Kopien dieser Seite sind nur für den privaten, nicht kommerziellen Gebrauch gestattet. Soweit die Inhalte auf dieser Seite nicht vom Betreiber erstellt wurden, werden die Urheberrechte Dritter beachtet. Insbesondere werden Inhalte Dritter als solche gekennzeichnet. Sollten Sie trotzdem auf eine Urheberrechtsverletzung aufmerksam werden, bitten wir um einen entsprechenden Hinweis. Bei Bekanntwerden von Rechtsverletzungen werden wir derartige Inhalte umgehend entfernen.
+Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten sind, soweit nicht anders angegeben, unter [Creative Commons Zero (CC0) 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.de) freigegeben. Sie dürfen ohne Zustimmung für jeden Zweck kopiert, bearbeitet und verbreitet werden. Soweit die Inhalte auf dieser Seite nicht vom Betreiber erstellt wurden, werden die Urheberrechte Dritter beachtet. Insbesondere werden Inhalte Dritter als solche gekennzeichnet. Sollten Sie trotzdem auf eine Urheberrechtsverletzung aufmerksam werden, bitten wir um einen entsprechenden Hinweis. Bei Bekanntwerden von Rechtsverletzungen werden wir derartige Inhalte umgehend entfernen.
 
 #### Datenschutz
 
