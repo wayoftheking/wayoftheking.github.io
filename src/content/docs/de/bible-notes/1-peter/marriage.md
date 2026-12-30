@@ -1,7 +1,6 @@
 ---
 title: "1. Petrus 3,1–7 – Ehe und Schönheit"
 description: "Unterordnung erklärt, den Ehepartner gewinnen und die Schönheit des Herzens."
-next: false
 ---
 
 ## Notizen

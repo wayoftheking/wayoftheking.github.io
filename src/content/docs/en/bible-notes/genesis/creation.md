@@ -57,7 +57,7 @@ _Ask yourself:_ Where do I look for my worth: in God's "very good," or in my per
 
 ## Family
 
-- **Marriage and the image:** "male and female he created them" (1:27 WEB). Together, man and woman reflect God's image and share one mandate. (The relationship itself is developed in [the next study](/en/genesis/created-to-rule/).)
+- **Marriage and the image:** "male and female he created them" (1:27 WEB). Together, man and woman reflect God's image and share one mandate. (The relationship itself is developed in [the next study](/en/bible-notes/genesis/created-to-rule/).)
 - **Multiplication is a blessing:** "Be fruitful, multiply, fill the earth" (1:28 WEB) is first of all a _blessing_. Children, and the growth of a family's influence, are God's good gift, not a burden.
 - **A family rhythm:** the seventh day is blessed and holy (2:3). Protect a weekly time for worship, rest, reflection, friends, family and blessing. Speak a blessing over your household, as God blessed what He made (1:28; Num 6:24–26).
 

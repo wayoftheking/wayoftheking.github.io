@@ -1,7 +1,6 @@
 ---
 title: "1 Peter 3:1–7 – Marriage and Beauty"
 description: "Subjection explained, winning your spouse, and the beauty of the heart."
-next: false
 ---
 
 ## Notes

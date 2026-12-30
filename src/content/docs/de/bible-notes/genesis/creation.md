@@ -57,7 +57,7 @@ _Frage dich:_ Wo suche ich meinen Wert: in Gottes „sehr gut“ oder in meiner 
 
 ## Familie
 
-- **Die Ehe und das Bild Gottes:** „Mann und Weib schuf er sie“ (1,27, Elberfelder 1905). Gemeinsam spiegeln Mann und Frau Gottes Bild wider und teilen einen Auftrag. (Um die Beziehung selbst geht es in [der nächsten Studie](/de/genesis/created-to-rule/).)
+- **Die Ehe und das Bild Gottes:** „Mann und Weib schuf er sie“ (1,27, Elberfelder 1905). Gemeinsam spiegeln Mann und Frau Gottes Bild wider und teilen einen Auftrag. (Um die Beziehung selbst geht es in [der nächsten Studie](/de/bible-notes/genesis/created-to-rule/).)
 - **Vermehrung ist ein Segen:** „Seid fruchtbar und mehret euch und füllet die Erde“ (1,28, Elberfelder 1905) ist zuallererst ein _Segen_. Kinder und der wachsende Einfluss einer Familie sind Gottes gute Gabe, keine Last.
 - **Ein Rhythmus für die Familie:** Der siebte Tag ist gesegnet und heilig (2,3). Schütze eine wöchentliche Zeit für Anbetung, Ruhe, Nachdenken, Freunde, Familie und Segen. Sprich einen Segen über dein Zuhause aus, so wie Gott segnete, was er gemacht hatte (1,28; 4. Mose 6,24–26).
 

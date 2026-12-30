@@ -3,7 +3,7 @@ title: "Genesis – Overview"
 description: "An overview of the book of Genesis, with its history and references."
 ---
 
-These are my notes on the book of Genesis, focusing on the [seven areas of life](/en/studies/).
+These are my notes on the book of Genesis, focusing on the [seven areas of life](/en/bible-notes/).
 
 ## Outline
 

@@ -11,7 +11,7 @@ Source for [wayoftheking.com](https://wayoftheking.com), hosted on GitHub Pages.
 - `astro.config.mjs`: all configuration, including languages and the sidebar.
 - `src/content/docs/en/`, `src/content/docs/de/`: the content, with identical filenames in both. Published at `/en/` and `/de/`; `/` redirects to `/en/`.
 - `src/styles/custom.css`: the corporate identity. `src/assets/`: images processed by the build. `public/`: files copied as they are.
-- `src/components/Footer.astro`: the only component override. It extends Starlight's footer with the Impressum link, which must be on every page, and a language link, because the home page has no menu on phones.
+- `src/components/`: the only two component overrides. `SiteTitle.astro` adds the "Bible Notes" button to the header. `Footer.astro` extends Starlight's footer with the Impressum link, which must be on every page, and a language link, because the home page has no menu on phones.
 - `public/CNAME`: the custom domain, `wayoftheking.com`.
 - `public/sw.js`: removes the service worker that the pre-Starlight site left in visitors' browsers. Must stay.
 - `.github/workflows/deploy.yml`: on each push to `main`, checks that every page has its partner, then builds and deploys. GitHub Pages must have its source set to "GitHub Actions".
@@ -30,7 +30,9 @@ npm run build
 
 **Adding a page:** create it in both language folders with a `title` in its frontmatter (Starlight shows that as the heading, so don't add a `#` heading). Add it to `sidebar`, with its German label under `translations`. Links start with the language: `/en/...` or `/de/...`. Starlight would show the English page with a notice if a German one were missing; don't rely on that.
 
-**Bible studies:** one folder per book (`genesis/`, `ecclesiastes/` ...). Each study is titled "Book chapter:verses – Title" and starts with `## Notes` (German: `## Notizen`). After a `---` line come up to seven areas of life, always in this order: Elohim, Personal Development, Family, Qahal (Church), Work, Government, Universe. In German: Elohim, Persönliche Entwicklung, Familie, Qahal (Gemeinde), Arbeit, Regierung, Universum. Leave out areas that have no content; don't invent notes to fill them. `studies.md` explains the areas to readers. The owner's drafts are in `tmp/`, which is not in the repo; leave out anything there that only serves PDF building (`\newpage`, `theme.tex`, `build.sh`, `metadata.yaml`).
+**Bible Notes** (German: "Bibelnotizen"): all Bible content goes in this section, in `bible-notes/`, with one folder per book (`genesis/`, `ecclesiastes/` ...), and in the "Bible Notes" group of the sidebar. Each study is titled "Book chapter:verses – Title" and starts with `## Notes` (German: `## Notizen`). After a `---` line come up to seven areas of life, always in this order: Elohim, Personal Development, Family, Qahal (Church), Work, Government, Universe. In German: Elohim, Persönliche Entwicklung, Familie, Qahal (Gemeinde), Arbeit, Regierung, Universum. Leave out areas that have no content; don't invent notes to fill them. `bible-notes/index.md` lists the books and explains the areas to readers. When you add a book, add it there and on the home page. The `moved` list in `astro.config.mjs` redirects old addresses; new pages don't need it. The owner's drafts are in `tmp/`, which is not in the repo; leave out anything there that only serves PDF building (`\newpage`, `theme.tex`, `build.sh`, `metadata.yaml`).
+
+**DM** (short for "disciple making"; "DM" in German too, explained as "Menschen zu Jüngern machen"): practical pages on making disciples, in `dm/`. They don't use the Bible Notes structure. Support figures with a linked source.
 
 **Impressum:** the site operates under German law. Keep it linked in the footer of every page, and don't change its wording unless asked. The terms exist only in English; the German page links to them.
 

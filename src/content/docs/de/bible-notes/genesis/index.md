@@ -3,7 +3,7 @@ title: "1. Mose – Überblick"
 description: "Ein Überblick über das 1. Buch Mose (Genesis) mit Geschichte und Quellen."
 ---
 
-Das sind meine Notizen zum 1. Buch Mose (Genesis), mit dem Blick auf die [sieben Lebensbereiche](/de/studies/).
+Das sind meine Notizen zum 1. Buch Mose (Genesis), mit dem Blick auf die [sieben Lebensbereiche](/de/bible-notes/).
 
 ## Gliederung
 
