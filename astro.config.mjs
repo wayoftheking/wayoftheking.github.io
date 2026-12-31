@@ -140,7 +140,7 @@ export default defineConfig({
 						{
 							label: 'Resources',
 							translations: { de: 'Materialien' },
-							items: ['dm/resources/vision-slides'],
+							items: ['dm/resources/vision-slides', 'dm/resources/seven-questions-slide'],
 						},
 					],
 				},

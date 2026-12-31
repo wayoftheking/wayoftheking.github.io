@@ -1,7 +1,6 @@
 ---
 title: Vision slides
 description: "Free slides with speaker notes for casting vision at a Great Commission dinner."
-next: false
 ---
 
 These slides help you share the [vision for disciple making](/en/dm/vision/) with others, for example at a Great Commission dinner. There are 18 slides, each with speaker notes that suggest what to say.

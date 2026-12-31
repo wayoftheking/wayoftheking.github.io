@@ -1,7 +1,6 @@
 ---
 title: Folien zur Vision
 description: "Kostenlose Folien mit Notizen, um bei einem Missionsbefehl-Essen die Vision weiterzugeben."
-next: false
 ---
 
 Mit diesen Folien kannst du die [Vision, Menschen zu Jüngern zu machen](/de/dm/vision/), an andere weitergeben, zum Beispiel bei einem Missionsbefehl-Essen. Es sind 18 Folien. Zu jeder gibt es Notizen mit Vorschlägen, was du sagen kannst.
